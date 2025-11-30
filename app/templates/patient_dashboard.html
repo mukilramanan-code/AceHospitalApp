@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Patient Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2>Welcome {{patient.name}}</h2>
+      <div>
+        <a href="{{ url_for('main.edit_patient_profile', patient_id=patient.id) }}">Edit</a>
+        <a href="{{ url_for('main.patient_history', patient_id=patient.id) }}">History</a>
+        <a href="{{ url_for('main.logout') }}">Logout</a>
+      </div>
+    </div>
+
+    <h4 class="mt-4">Departments</h4>
+    <table class="table">
+      {% for dept in departments %}
+        <tr>
+          <td>{{ dept.name }}</td>
+          <td><a href="{{ url_for('main.department', id=dept.id) }}" class="btn btn-info">View Details</a></td>
+        </tr>
+      {% endfor %}
+    </table>
+
+    <h5 class="mt-4">Upcoming Appointments</h5>
+    <table class="table table-bordered text-center mt-2">
+      <thead class="table-secondary">
+        <tr>
+          <th>Sr No.</th>
+          <th>Doctor Name</th>
+          <th>Department</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% if appointments %}
+          {% for a in appointments %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>Dr. {{ a.doctor.name }}</td>
+            <td>{{ a.doctor.department.name }}</td>
+            <td>{{ a.date }}</td>
+            <td>{{ a.time }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="6" class="text-muted">No appointments booked yet.</td>
+          </tr>
+        {% endif %}
+      </tbody>
+
+    </table>
+  </div>
+</body>
+</html>

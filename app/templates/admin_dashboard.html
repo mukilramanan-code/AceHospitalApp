@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <div class="container py-4">
+    <h2 class="text-center mb-4">Admin Dashboard</h2>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5>Welcome {{admin.username}}</h5>
+    </div>
+
+    <h4>Registered Doctors</h4>
+    <div class="list-group mb-4">
+      {% if doctor %}
+      {% for doc in doctor %}
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+          <span>Dr. {{ doc.name }}</span>
+          <div class="d-flex gap-2">
+           <a href="{{ url_for('main.edit_doctor', doctor_id=doc.id) }}" class="me-3">Edit Profile</a>
+
+            <form action="{{ url_for('main.delete_doctor', doctor_id=doc.id) }}" method="POST" style="display:inline;">
+              <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+            </form>
+          </div>
+        </div>
+       {% endfor %}
+      {% else %}
+         <tr>
+           <td colspan="6" class="text-muted">No registered doctors</td>
+         </tr>
+      {% endif %}
+       
+    </div>
+
+    <h4>Registered Patients</h4>
+    <div class="list-group mb-4">
+       {% if patients %}
+       {% for p in patients %}
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+          <span>{{ p.name }}</span>
+          <div class="d-flex gap-2">
+            <a href="{{ url_for('main.edit_patient_profile', patient_id=p.id) }}">Edit</a>
+            <form action="{{ url_for('main.delete_patient', patient_id=p.id) }}" method="POST">
+               <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+            </form>
+          </div>
+        </div>
+       {% endfor %}
+       {% else %}
+         <tr>
+           <td colspan="6" class="text-muted">No registered patients</td>
+         </tr>
+      {% endif %}
+       
+
+    </div>
+
+   
+    <div>
+      <h5>Upcoming Appointments</h5>
+      <table class="table table-bordered text-center mt-2">
+        <thead class="table-secondary">
+          <tr>
+            <th>Sr No.</th>
+            <th>Patient Name</th>
+            <th>Doctor Name</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Department</th>
+            <th>Patient History</th>
+          </tr>
+        </thead>
+        <tbody>
+      {% if appointments %}
+      {% for a in appointments %}
+      <tr>
+        <td>{{ a.id }}</td>
+        <td>{{ a.patient.name }}</td>
+        <td>Dr. {{ a.doctor.name }}</td>
+        <td>{{ a.date }}</td>
+        <td>{{ a.time }}</td>
+        <td>{{ a.doctor.department.name }}</td>
+        <td>
+          <a href="{{ url_for('main.patient_history', patient_id=a.patient_id) }}" class="btn btn-info btn-sm">View</a>
+        </td>
+      </tr>
+      {% endfor %}
+      {% else %}
+         <tr>
+           <td colspan="6" class="text-muted">No appointments booked yet.</td>
+         </tr>
+      {% endif %}
+
+    </tbody>            
+      </table>
+    </div>
+  </div>
+</body>
+</html>
